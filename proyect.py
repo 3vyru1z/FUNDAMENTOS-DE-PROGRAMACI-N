@@ -1,5 +1,9 @@
 # Sistema de gestion y seguimiento de proyectos
 
+# Libreria datetime de Python para obtener fecha y hora actual
+# Documentacion: https://docs.python.org/3/library/datetime.html
+from datetime import datetime
+
 ARCHIVO_PROYECTOS = (
     "proyectos_guardados.txt"
 )  # Guarda el nombre del archivo donde se anotan los proyectos
@@ -13,6 +17,14 @@ proyectos_registrados = (
 matriz_proyectos = (
     []
 )  # Crea una tabla vacia (lista dentro de lista) para filas y columnas
+
+
+def obtener_fecha_actual():
+    # Regresa fecha y hora formateada usando datetime
+    ahora = datetime.now()  # Lee fecha y hora del sistema
+    return ahora.strftime(
+        "%Y-%m-%d %H:%M"
+    )  # Da formato legible de texto
 
 
 def calcular_restante(inicial, gastado):
@@ -188,6 +200,7 @@ def registrar_proyecto():
                 matriz_proyectos.append(
                     fila_matriz
                 )  # Mete la fila nueva a la tabla de proyectos
+                fecha_reg = obtener_fecha_actual()  # Toma fecha de registro
                 print(
                     f"Proyecto '{nombre}' registrado con "
                     f"{avance:.1f}% de avance"
@@ -195,6 +208,9 @@ def registrar_proyecto():
                 print(
                     f"Progreso visual: [{barra}] {avance:.1f}%"
                 )  # Muestra la barra y el porcentaje
+                print(
+                    f"Fecha de registro: {fecha_reg}"
+                )  # Muestra cuando se registro
             else:  # Si el numero no esta entre 0 y 100
                 print(
                     "El porcentaje debe estar entre 0 y 100"
@@ -435,11 +451,7 @@ def resumen_conteo_matriz():
     conteo_completados = (
         0  # Empieza en 0 la cuenta de proyectos completados
     )
-    for (
-        fila
-    ) in (
-        matriz_proyectos
-    ):  # Revisa cada fila de la tabla
+    for fila in matriz_proyectos:  # Revisa cada fila
         estado = fila[
             2
         ]  # Toma el estado que esta en la tercera columna
@@ -574,9 +586,7 @@ def guardar_datos_archivos():
                     f"{proyecto['nombre']}|"
                     f"{proyecto['avance']}\n"
                 )  # Arma linea con nombre y avance
-                archivo_p.write(
-                    linea
-                )  # Escribe esa linea en el archivo de proyectos
+                archivo_p.write(linea)  # Guarda linea en archivo
         with open(
             ARCHIVO_MATRIZ, "w", encoding="utf-8"
         ) as archivo_m:  # Abre archivo de tabla para escribir
@@ -592,10 +602,11 @@ def guardar_datos_archivos():
                 archivo_m.write(
                     linea_m
                 )  # Escribe esa fila en el archivo de la tabla
+        fecha_guardado = obtener_fecha_actual()  # Obtiene fecha actual
         print(
             f"Datos guardados en '{ARCHIVO_PROYECTOS}' "
-            f"y '{ARCHIVO_MATRIZ}'."
-        )  # Avisa que los dos archivos ya se guardaron
+            f"y '{ARCHIVO_MATRIZ}' ({fecha_guardado})."
+        )  # Confirma guardado con fecha
     except OSError as error_archivo:  # Si hubo problema al escribir
         print(
             f"Error al escribir archivos: {error_archivo}"
@@ -769,14 +780,14 @@ def mostrar_menu():
         "9. Ver resumen y conteo cruzado"
     )  # Muestra la opcion 9
     print(
-        "10. Buscar y analizar cadenas en proyectos"
-    )  # Muestra la opcion 10
+        "10. Buscar y analizar en proyectos"
+    )  # Muestra opcion 10 del menu
     print(
         "11. Guardar proyectos en archivo"
-    )  # Muestra la opcion 11
+    )  # Muestra opcion 11 del menu
     print(
-        "12. Cargar proyectos desde archivo"
-    )  # Muestra la opcion 12
+        "12. Cargar desde archivo"
+    )  # Muestra opcion 12 del menu
     print(
         "13. Salir"
     )  # Muestra la opcion 13
@@ -838,7 +849,7 @@ def main():
             )  # Avisa que la opcion no es valida
         input(
             "\nPresiona enter para continuar.\n"
-        )  # Espera a que presione Enter antes de seguir
+        )  # Espera a que presione enter antes de seguir
         print(
             "\n" * 2
         )  # Deja dos renglones en blanco para separar
