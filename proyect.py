@@ -26,7 +26,7 @@ def calcular_porcentaje(cumplidas, total):
     # Calcula que porcentaje de metas se lograron
     return (
         cumplidas / total
-    ) * 100.0  # Divide las metas logradas entre el total y multiplica por 100.0
+    ) * 100.0  # Divide metas entre total y multiplica por 100.0
 
 
 def calcular_semanas(dias):
@@ -147,7 +147,7 @@ def registrar_proyecto():
         nombre = input(
             "Nombre del proyecto: "
         ).strip()  # Pide el nombre del proyecto y quita espacios extras
-        try:  # Intenta leer el avance como numero para evitar fallos si escriben letras
+        try:  # Lee el avance como numero para evitar fallos
             avance = float(
                 input("Porcentaje de avance (0-100): ")
             )  # Pide el avance y lo convierte a numero con decimales
@@ -233,7 +233,7 @@ def calcular_metricas():
         )  # Pide cuanto dinero ya se gasto
         dias = int(
             input("Duracion estimada en dias del proyecto: ")
-        )  # Pide en cuantos dias se piensa terminar
+        )  # Pide dias estimados para terminar
         if (
             metas_total <= 0
         ):  # Revisa que haya por lo menos 1 meta
@@ -470,7 +470,7 @@ def resumen_conteo_matriz():
 
 
 def buscar_analizar_cadenas():
-    # Busca una palabra en los nombres de proyectos y muestra como se ve el texto
+    # Busca una palabra en los proyectos y lo muestra
     print(
         "BUSQUEDA Y ANALISIS DE CADENAS EN PROYECTOS"
     )  # Muestra el titulo de busqueda de texto
@@ -560,29 +560,35 @@ def guardar_datos_archivos():
             "Registre proyectos primero."
         )  # Avisa que no hay nada que guardar
         return  # Sale de la funcion si no hay proyectos
-    actualizar_estados_matriz()  # Pone al dia los estados de la tabla antes de guardar
+    actualizar_estados_matriz()  # Actualiza los datos antes de guardar
     try:  # Intenta guardar los archivos en la carpeta
         with open(
             ARCHIVO_PROYECTOS, "w", encoding="utf-8"
-        ) as archivo_p:  # Abre el archivo de proyectos para escribir desde cero
+        ) as archivo_p:  # Abre archivo de proyectos para escribir
             for (
                 proyecto
             ) in (
                 proyectos_registrados
             ):  # Recorre cada proyecto guardado
-                linea = f"{proyecto['nombre']}|{proyecto['avance']}\n"  # Prepara una linea con nombre, barra y avance
+                linea = (
+                    f"{proyecto['nombre']}|"
+                    f"{proyecto['avance']}\n"
+                )  # Arma linea con nombre y avance
                 archivo_p.write(
                     linea
                 )  # Escribe esa linea en el archivo de proyectos
         with open(
             ARCHIVO_MATRIZ, "w", encoding="utf-8"
-        ) as archivo_m:  # Abre el archivo de la tabla para escribir desde cero
+        ) as archivo_m:  # Abre archivo de tabla para escribir
             for (
                 fila
             ) in (
                 matriz_proyectos
             ):  # Recorre cada fila de la tabla
-                linea_m = f"{fila[0]}|{fila[1]}|{fila[2]}\n"  # Prepara una linea con las tres columnas separadas por barra
+                linea_m = (
+                    f"{fila[0]}|{fila[1]}|"
+                    f"{fila[2]}\n"
+                )  # Arma linea con tres columnas
                 archivo_m.write(
                     linea_m
                 )  # Escribe esa fila en el archivo de la tabla
@@ -590,7 +596,7 @@ def guardar_datos_archivos():
             f"Datos guardados en '{ARCHIVO_PROYECTOS}' "
             f"y '{ARCHIVO_MATRIZ}'."
         )  # Avisa que los dos archivos ya se guardaron
-    except OSError as error_archivo:  # Si hubo algun problema al crear o escribir los archivos
+    except OSError as error_archivo:  # Si hubo problema al escribir
         print(
             f"Error al escribir archivos: {error_archivo}"
         )  # Muestra que fallo al guardar
@@ -625,16 +631,16 @@ def cargar_datos_archivos():
                     ):  # Revisa que vengan dos datos: nombre y avance
                         nombre_p = partes[
                             0
-                        ].strip()  # Toma el nombre del proyecto sin espacios extras
+                        ].strip()  # Toma el nombre sin espacios extras
                         avance_p = float(
                             partes[1].strip()
-                        )  # Convierte el avance a numero con decimales
+                        )  # Convierte el avance a numero decimal
                         proyectos_cargados.append(
                             {
                                 "nombre": nombre_p,
                                 "avance": avance_p,
                             }
-                        )  # Agrega el proyecto leido a la lista temporal
+                        )  # Agrega el proyecto a la lista temporal
     except (
         FileNotFoundError
     ):  # Si todavia no existe el archivo de proyectos
@@ -645,7 +651,7 @@ def cargar_datos_archivos():
     except (
         OSError,
         ValueError,
-    ) as error_lectura:  # Si hubo error al leer o al pasar el avance a numero
+    ) as error_lectura:  # Si hubo error al leer o convertir
         print(
             f"Error al leer el archivo: {error_lectura}"
         )  # Muestra el error que ocurrio
@@ -682,12 +688,12 @@ def cargar_datos_archivos():
                         )  # Agrega la fila a la tabla temporal
     except (
         FileNotFoundError
-    ):  # Si no existe el archivo de la tabla, la arma con los proyectos cargados
+    ):  # Si no existe el archivo de la tabla
         for (
             proyecto
         ) in (
             proyectos_cargados
-        ):  # Recorre los proyectos que se acaban de cargar
+        ):  # Recorre los proyectos cargados
             avance_val = proyecto[
                 "avance"
             ]  # Toma el avance del proyecto
@@ -710,20 +716,20 @@ def cargar_datos_archivos():
                     estado_c,
                 ]
             )  # Agrega la fila armada a la tabla temporal
-    except OSError as error_mat:  # Si hubo error al leer el archivo de la tabla
+    except OSError as error_mat:  # Si hubo error al leer la tabla
         print(
             f"Error al leer matriz: {error_mat}"
         )  # Muestra el error al leer la tabla
         return  # Sale de la funcion si hubo error
 
-    proyectos_registrados.clear()  # Borra lo que habia antes en la lista de proyectos
+    proyectos_registrados.clear()  # Borra lo que habia antes en la lista
     proyectos_registrados.extend(
         proyectos_cargados
-    )  # Pone los proyectos cargados del archivo en la lista principal
+    )  # Pone los proyectos cargados en la lista principal
     matriz_proyectos.clear()  # Borra lo que habia antes en la tabla
     matriz_proyectos.extend(
         matriz_cargada
-    )  # Pone las filas cargadas del archivo en la tabla principal
+    )  # Pone las filas cargadas en la tabla principal
     print(
         f"Se cargaron {len(proyectos_registrados)} "
         f"proyectos correctamente."
@@ -813,11 +819,11 @@ def main():
         elif opcion == "9":  # Si eligio la 9
             resumen_conteo_matriz()  # Muestra el conteo por estado
         elif opcion == "10":  # Si eligio la 10
-            buscar_analizar_cadenas()  # Abre la funcion para buscar y revisar texto
+            buscar_analizar_cadenas()  # Abre la funcion, busca y revisa texto
         elif opcion == "11":  # Si eligio la 11
-            guardar_datos_archivos()  # Guarda los datos en los archivos de texto
+            guardar_datos_archivos()  # Guarda datos en los archivos
         elif opcion == "12":  # Si eligio la 12
-            cargar_datos_archivos()  # Carga los datos desde los archivos de texto
+            cargar_datos_archivos()  # Carga los datos desde archivos
         elif opcion == "13":  # Si eligio la 13
             print(
                 "Cerrando el programa"
