@@ -35,5 +35,7 @@ Específicos:
 
 Cosas instaladas:
 Python 3 instalado en el equipo (no requiere librerías externas obligatorias).
+
+
 flake8 (para revisar estilo PEP8):
   python -m pip install flake8
