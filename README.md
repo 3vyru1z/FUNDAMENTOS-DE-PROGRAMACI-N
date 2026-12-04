@@ -35,6 +35,7 @@ Específicos:
 
 Cosas instaladas:
 Python 3 instalado en el equipo (no requiere librerías externas obligatorias).
+Para ejecutar el programa se utiliza python proyect.py y los archivos que genera y utiliza son (proyectos_guardados.txt y matriz_proyectos.txt).
 
 
 flake8 (para revisar estilo PEP8):
